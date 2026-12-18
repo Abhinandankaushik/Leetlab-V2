@@ -52,6 +52,10 @@ services:
       # Neon is ~270ms away; Node 22 aborts each connect attempt at 250ms by default.
       - NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000
     command: ["sh", "-c", "npm run start -w backend"]
+    # The home router's DNS answers REFUSED for *.neon.tech, so Prisma can't resolve the database host.
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
